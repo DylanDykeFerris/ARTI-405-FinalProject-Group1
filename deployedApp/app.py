@@ -4,6 +4,7 @@
 
 ## Import statements and initial setup
 
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -39,13 +40,20 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-## Load model and deployment bundle so that normalization and preprocessing steps can be understood
+## Load model and deployment bundle
+
+# Identify the directory containing app.py
+APP_DIR = Path(__file__).resolve().parent
 
 try:
 
-    model = joblib.load("final_project_model_ARTI_405.pkl")
+    model = joblib.load(
+        APP_DIR / "final_project_model_ARTI_405.pkl"
+    )
 
-    deployment_bundle = joblib.load("deployment_bundle.pkl")
+    deployment_bundle = joblib.load(
+        APP_DIR / "deployment_bundle.pkl"
+    )
 
     # Extract preprocessing components
     scaler = deployment_bundle["scaler"]
@@ -62,8 +70,7 @@ except Exception as e:
     st.error(f"Error details: {e}")
 
     st.stop()
-
-
+    
 ## Confirm that the model has been loaded and hide once the user continues to the application
 
 if not st.session_state.get("application_started", False):
